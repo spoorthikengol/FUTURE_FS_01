@@ -1,32 +1,26 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 @theme {
-  --font-display: "Space Grotesk", "Inter", sans-serif;
-  --font-body: "Inter", "Space Grotesk", sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-display: "Space Grotesk", "Manrope", sans-serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  --color-bg: #faf9f6;
-  --color-surface: #f1efea;
-  --color-ink: #141410;
-  --color-muted: #6b6b63;
+  --color-bg: #080a12;
+  --color-surface: #101424;
+  --color-surface-2: #171c31;
+  --color-ink: #f2f4fa;
+  --color-soft: #e3e6f2;
+  --color-secondary: #c3c7d4;
+  --color-muted: #a5abc0;
+  --color-muted-dim: #8b92a8;
 
-  --color-border: rgba(20, 20, 16, 0.1);
+  --color-lavender: #9d86f7;
+  --color-lavender-bright: #b6a4ff;
+  --color-lavender-deep: #846bf0;
+  --color-champagne: #e6c68e;
 
-  --color-accent: #ffb020;
-  --color-accent-dim: #b8791a;
-  --color-accent-ink: #8a5c0f;
-
-  --color-border-strong: rgba(20, 20, 16, 0.16);
-
-  --color-bg-dark: #0b0b0c;
-  --color-surface-dark: #17171a;
-  --color-ink-dark: #ececea;
-  --color-muted-dark: #93938c;
-
-  --color-border-dark: rgba(255, 255, 255, 0.08);
-  --color-border-strong-dark: rgba(255, 255, 255, 0.18);
+  --color-border: rgba(242, 244, 250, 0.11);
+  --color-border-strong: rgba(242, 244, 250, 0.22);
 }
 
 /* =========================================
@@ -35,9 +29,12 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
 }
 
 body {
@@ -46,57 +43,79 @@ body {
   min-height: 100vh;
   margin: 0;
   padding: 0;
-
   background-color: var(--color-bg);
   color: var(--color-ink);
-
   font-family: var(--font-body);
-
-  transition:
-    background-color 0.3s ease,
-    color 0.3s ease;
-
-  overflow-x: hidden;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
 #root {
   width: 100%;
   max-width: 100%;
   min-height: 100vh;
-  overflow-x: hidden;
 }
 
 /* =========================================
-   DARK MODE
+   EDITORIAL GRID & SURFACE UTILITIES
 ========================================= */
 
-.dark body {
-  background-color: var(--color-bg-dark);
-  color: var(--color-ink-dark);
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(242, 244, 250, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242, 244, 250, 0.032) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
-.dark {
-  --color-border-strong: var(--color-border-strong-dark);
-  --color-accent-ink: var(--color-accent);
+.bg-tech-dots {
+  background-image: radial-gradient(rgba(242, 244, 250, 0.1) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.font-tag {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  word-spacing: 0.03em;
+}
+
+.editorial-heading {
+  word-spacing: 0.03em;
 }
 
 /* =========================================
-   TEXT SELECTION
+   TEXT SELECTION & ACCESSIBILITY
 ========================================= */
 
 ::selection {
-  background-color: var(--color-accent);
-  color: #0b0b0c;
+  background-color: var(--color-champagne);
+  color: #080a12;
 }
 
-/* =========================================
-   ACCESSIBILITY
-========================================= */
-
 :focus-visible {
-  outline: 2px solid var(--color-accent-ink);
+  outline: 2px solid var(--color-champagne);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 3px;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080a12;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #232942;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9d86f7;
 }
 
 /* =========================================
@@ -119,45 +138,12 @@ body {
 }
 
 /* =========================================
-   MONOSPACE / TELEMETRY TEXT
+   RESPONSIVE SAFETY
 ========================================= */
 
-.font-tag {
-  font-family: var(--font-mono);
-  letter-spacing: 0.06em;
-}
-
-/* =========================================
-   MOBILE SAFETY
-========================================= */
-
-@media (max-width: 767px) {
-  html,
-  body,
-  #root {
-    width: 100%;
-    max-width: 100%;
-    overflow-x: hidden;
-  }
-
-  img,
-  video,
-  svg,
-  canvas {
-    max-width: 100%;
-  }
-}
-
-/* =========================================
-   TABLET SAFETY
-========================================= */
-
-@media (min-width: 768px) and (max-width: 1023px) {
-  html,
-  body,
-  #root {
-    width: 100%;
-    max-width: 100%;
-    overflow-x: hidden;
-  }
+img,
+video,
+svg,
+canvas {
+  max-width: 100%;
 }

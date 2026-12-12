@@ -1,172 +1,298 @@
-
-export type ProjectKind = "flagship" | "hackathon" | "technical";
-
-export interface CaseStudySection {
+export interface CaseStudyStep {
+  number: string;
   heading: string;
   body: string[];
 }
 
-export interface Project {
-  slug: string;
-  kind: ProjectKind;
-  name: string;
-  category: string;
-  contextLabel?: string;
-  headline: string;
-  summary: string;
-  tech: string[];
-  pipeline?: string[];
-  caseStudy: CaseStudySection[];
-  links?: { label: string; href: string }[];
-  liveDemoNote?: string;
+export interface ArchitectureLayer {
+  layer: string;
+  component: string;
+  detail: string;
 }
 
-export const projects: Project[] = [
-  {
-    slug: "medimind-ai",
-    kind: "flagship",
-    name: "MediMind AI",
-    category: "AI / Healthcare / Full Stack",
-    headline: "Making complex medical information easier to understand.",
-    summary:
-      "An AI-powered healthcare assistant that helps people make sense of their medical reports — combining report analysis, health scoring, disease-risk prediction and an AI assistant into one dashboard.",
-    tech: ["Python", "FastAPI", "React", "PostgreSQL", "AI/ML"],
-    caseStudy: [
-      {
-        heading: "Context",
-        body: [
-          "Medical reports are written for clinicians, not patients — full of terminology and reference ranges that are hard to act on without help.",
-        ],
-      },
-      {
-        heading: "Problem",
-        body: [
-          "Medical reports can contain complex terminology that's difficult for the people they're about to actually understand.",
-        ],
-      },
-      {
-        heading: "Approach",
-        body: [
-          "MediMind AI combines medical report analysis, a health scoring system, disease-risk prediction, an AI health assistant and personalized insights into a single dashboard, so a report becomes something a person can actually read and act on.",
-        ],
-      },
-      {
-        heading: "What it does",
-        body: [
-          "Analyzes uploaded medical report PDFs and simplifies the terminology inside them.",
-          "Calculates a health score and flags disease risk based on report data.",
-          "Provides an AI assistant for follow-up questions, plus a dashboard with report history and personalized insights.",
-        ],
-      },
-      {
-        heading: "Boundaries",
-        body: [
-          "MediMind AI does not diagnose disease or replace a medical professional — it's built to make existing reports easier to understand, not to make clinical decisions.",
-        ],
-      },
-    ],
-    links: [
-      {
-        label: "Repository",
-        href: "https://github.com/spoorthikengol/MediMind-AI",
-      },
-      {
-        label: "Live Demo",
-        href: "https://medimind-ai-frontend-web.onrender.com",
-      },
-    ],
-    liveDemoNote: "Hosted on Render · First load may take a moment",
-  },
+export interface FeaturedProject {
+  slug: string;
+  number: string;
+  name: string;
+  category: string;
+  contextLabel: string;
+  tagline: string;
+  summary: string;
+  tech: string[];
+  features: string[];
+  architecture: ArchitectureLayer[];
+  caseStudy: CaseStudyStep[];
+  links: { label: string; href: string }[];
+  liveDemoNote?: string;
+  boundaryNote?: string;
+}
 
+export interface HackathonProject {
+  slug: string;
+  number: string;
+  name: string;
+  category: string;
+  team: string;
+  event: string;
+  institution: string;
+  date: string;
+  contextLabel: string;
+  tagline: string;
+  summary: string;
+  verifiedContribution: string;
+  tech: string[];
+  pipeline: string[];
+  caseStudy: CaseStudyStep[];
+  links: { label: string; href: string }[];
+  boundaryNote?: string;
+}
+
+export const featuredProject: FeaturedProject = {
+  slug: "medimind-ai",
+  number: "01",
+  name: "MediMind AI",
+  category: "AI / Healthcare / Full Stack",
+  contextLabel: "Main Project · Full-Stack AI Healthcare Application",
+  tagline: "Making complex medical information easier to understand.",
+  summary:
+    "My primary full-stack AI/ML project — an AI-powered healthcare assistant and web dashboard that helps people understand their medical reports by combining PDF report analysis, health scoring, disease-risk prediction, report history, and an AI health assistant.",
+  tech: ["Python", "FastAPI", "React", "PostgreSQL", "AI/ML"],
+  features: [
+    "Medical PDF report analysis",
+    "Health scoring",
+    "Disease-risk prediction",
+    "AI health assistant",
+    "Report history",
+    "Personalized insights",
+    "Medical information simplification",
+  ],
+  architecture: [
+    {
+      layer: "01 · Client Interface",
+      component: "React Web Dashboard",
+      detail:
+        "Handles PDF report upload, displays simplified report breakdowns, health score visualization, risk indicators, report history, and interactive Q&A with the AI health assistant.",
+    },
+    {
+      layer: "02 · API & Orchestration",
+      component: "FastAPI Backend (Python)",
+      detail:
+        "Exposes REST endpoints for document ingestion, medical terminology simplification, health score computation, risk estimation, and assistant query routing.",
+    },
+    {
+      layer: "03 · Intelligence Layer",
+      component: "PDF Analysis & AI/ML Modules",
+      detail:
+        "Parses uploaded medical PDFs, extracts key parameters, evaluates risk signals, computes an interpretable health score, and generates personalized plain-language insights.",
+    },
+    {
+      layer: "04 · Persistence",
+      component: "PostgreSQL Database",
+      detail:
+        "Stores user report history, extracted analysis summaries, health scores, and longitudinal insights for quick review across sessions.",
+    },
+  ],
+  caseStudy: [
+    {
+      number: "01",
+      heading: "Problem",
+      body: [
+        "Medical reports are written in clinical shorthand for specialists, leaving patients confronting dense terminology, lab values, and reference ranges that are difficult to interpret on their own.",
+      ],
+    },
+    {
+      number: "02",
+      heading: "Motivation",
+      body: [
+        "I wanted to build a practical application where AI directly improves everyday comprehension — bridging the gap between raw diagnostic documents and clear, accessible explanations without replacing medical professionals.",
+      ],
+    },
+    {
+      number: "03",
+      heading: "Solution",
+      body: [
+        "MediMind AI unifies medical PDF report parsing, terminology simplification, health scoring, disease-risk prediction, report history tracking, and an AI health assistant inside one cohesive web dashboard.",
+      ],
+    },
+    {
+      number: "04",
+      heading: "Architecture",
+      body: [
+        "Designed with a decoupled React frontend communicating over REST APIs with a Python FastAPI backend, backed by PostgreSQL for structured report history and AI/ML analysis pipelines for report interpretation.",
+      ],
+    },
+    {
+      number: "05",
+      heading: "Technology Choices",
+      body: [
+        "Python and FastAPI provide a clean foundation for PDF processing and ML integration; React powers the interactive dashboard; PostgreSQL handles relational persistence for historical reports and health scores.",
+      ],
+    },
+    {
+      number: "06",
+      heading: "Important Features",
+      body: [
+        "Supports medical PDF upload and analysis, plain-language terminology simplification, health score generation, disease-risk prediction flags, report history management, personalized insights, and follow-up Q&A via the AI health assistant.",
+      ],
+    },
+    {
+      number: "07",
+      heading: "Implementation",
+      body: [
+        "Built and integrated the frontend dashboard, FastAPI endpoints, database schemas, and AI-powered report analysis workflows, then deployed the web application on Render for live access.",
+      ],
+    },
+    {
+      number: "08",
+      heading: "Challenges",
+      body: [
+        "Translating unstructured medical PDF layouts into consistent, readable insights while maintaining clear informational boundaries so users understand the tool supports comprehension rather than clinical diagnosis.",
+      ],
+    },
+    {
+      number: "09",
+      heading: "My Contribution",
+      body: [
+        "Built and integrated the full-stack application end-to-end — combining AI-assisted coding workflows with manual review and refinement across FastAPI endpoints, PostgreSQL persistence, the React dashboard, and Render deployment.",
+      ],
+    },
+    {
+      number: "10",
+      heading: "Future Improvements",
+      body: [
+        "Expanding longitudinal trend comparisons across multiple historical reports, adding richer visual parameter explanations, and refining structured extraction accuracy for diverse lab report formats.",
+      ],
+    },
+  ],
+  links: [
+    {
+      label: "Repository",
+      href: "https://github.com/spoorthikengol/MediMind-AI",
+    },
+    {
+      label: "Live Demo",
+      href: "https://medimind-ai-frontend-web.onrender.com",
+    },
+  ],
+  liveDemoNote: "Hosted on Render · First cold-start load may take a moment",
+  boundaryNote:
+    "Informational boundary: MediMind AI is designed to make existing medical reports easier to understand. It does not diagnose disease or replace a qualified medical professional.",
+};
+
+export const hackathonProjects: HackathonProject[] = [
   {
     slug: "safetynet-ai",
-    kind: "hackathon",
+    number: "01",
     name: "SafetyNet AI",
     category: "Computer Vision / Edge AI / Physical Security",
-    contextLabel: "Hackathon Build · Computer Vision · Edge AI",
-    headline: "Reading movement, not faces — anomaly detection without the pixels.",
+    team: "Team Neural Experts",
+    event: "TechFusion 2.0",
+    institution: "DSATM, Bengaluru",
+    date: "April 27–29, 2026",
+    contextLabel: "Collaborative Hackathon Project · Team Neural Experts · TechFusion 2.0 (DSATM, Bengaluru)",
+    tagline: "Reading movement, not faces — anomaly detection without raw pixels.",
     summary:
-      "A privacy-first video anomaly detection system built with a team during a hackathon. Instead of analyzing raw video pixels, it tracks human skeletal movement over time to flag unusual activity — built for two environments, school and retail.",
+      "A collaborative hackathon prototype built with Team Neural Experts during TechFusion 2.0 at DSATM, Bengaluru. Rather than analyzing raw facial pixels, the system evaluates human skeletal movement over time to flag unusual activity in school and retail environments.",
+    verifiedContribution:
+      "Worked with teammates on human-pose-based activity analysis, anomaly-risk tiering (Normal, Suspicious, Critical), and supporting the privacy-conscious skeletal design rather than identifiable video pixels.",
     tech: ["Python", "PyTorch", "MediaPipe", "OpenCV", "Gradio"],
     pipeline: [
-      "Video",
-      "Skeletal Pose Extraction",
+      "Video Stream",
+      "MediaPipe Pose Extraction",
       "Kinematic Feature Engineering",
-      "Temporal Sequence Modeling (BiLSTM + Attention)",
-      "Anomaly Detection",
-      "Alert / Risk Level",
+      "BiLSTM + Attention (30-Frame Window)",
+      "Optical-Flow Fallback",
+      "Risk Tier + SHA-256 Archive",
     ],
     caseStudy: [
       {
-        heading: "Context",
+        number: "01",
+        heading: "Problem & Privacy Gap",
         body: [
-          "Built at a hackathon, with a team, under a hard time limit — this is a hackathon build, not a polished long-term product.",
+          "Conventional CCTV monitoring is reactive and pixel-heavy — storing identifiable faces and memorizing static backgrounds while requiring review after an incident occurs.",
         ],
       },
       {
-        heading: "Problem",
+        number: "02",
+        heading: "Solution & Skeletal Pipeline",
         body: [
-          "Traditional CCTV is reactive — footage is reviewed after something has already happened. Pixel-based computer vision is also expensive to run continuously, captures more biometric detail than a security system needs, and tends to memorize backgrounds rather than actions.",
+          "The team pipeline extracts human skeletal landmarks with MediaPipe Pose and engineers movement features (joint velocities, body geometry, and motion dynamics) instead of passing raw pixels to the classifier.",
         ],
       },
       {
-        heading: "Approach",
+        number: "03",
+        heading: "Temporal Modeling & Fallback",
         body: [
-          "SafetyNet AI never analyzes raw pixels directly. It extracts human skeletal landmarks with MediaPipe Pose, engineers movement features from them (joint velocity, body geometry, motion over time), and feeds a rolling 30-frame window into a bidirectional LSTM with an attention layer to score anomaly risk.",
-          "When skeletal tracking fails — crowded or occluded scenes — an optical-flow fallback estimates risk from raw motion instead, so the system degrades gracefully rather than going blind.",
+          "A rolling 30-frame sequence of movement features is scored by a PyTorch bidirectional LSTM with attention, paired with an optical-flow fallback when occluded frames disrupt pose tracking.",
         ],
       },
       {
-        heading: "What it does",
+        number: "04",
+        heading: "My Verified Contribution",
         body: [
-          "Runs in two modes with separately trained weights — School (built around physical-altercation patterns) and Shop (built around shoplifting patterns) — with an adjustable detection threshold.",
-          "Classifies risk into Normal, Suspicious and Critical tiers and overlays live status on the video.",
-          "Automatically archives and SHA-256-hashes any clip that trips an anomaly, logging it to a security log for an evidence chain of custody.",
-        ],
-      },
-      {
-        heading: "What I learned",
-        body: [
-          "Building SafetyNet AI during a hackathon taught me how to turn a real-world safety problem into an ML-based solution under real time pressure. I got hands-on experience with computer vision, human pose and movement analysis, and temporal sequence modeling — and just as much with the non-technical side: working as a team, prototyping fast, debugging under a clock, and making pragmatic technical calls instead of perfect ones when time is short.",
+          "Contributed collaboratively as part of Team Neural Experts on human-pose activity analysis, risk-level scoring (Normal, Suspicious, Critical), and the privacy-conscious skeletal approach (team repository hosted on a teammate's GitHub account).",
         ],
       },
     ],
     links: [
       {
-        label: "Repository",
+        label: "Team Repository",
         href: "https://github.com/shsumukha381-ui/NEURALNETWROKS",
       },
     ],
+    boundaryNote:
+      "Collaborative hackathon prototype built with Team Neural Experts (repository hosted on a teammate's GitHub account), not an independent solo project or production deployment.",
   },
 
   {
     slug: "mri-enhancement-segmentation",
-    kind: "hackathon",
+    number: "02",
     name: "MRI Enhancement & Segmentation",
     category: "Computer Vision / Medical AI",
-    contextLabel: "Hackathon Project · Computer Vision · Medical AI",
-    headline: "Sharper scans, clearer boundaries.",
+    team: "Team ClassOfEquipments",
+    event: "MedhaDrishti 2K26 / Yugma TechFest 2.0",
+    institution: "JNNCE, Shivamogga",
+    date: "July 24–25, 2026",
+    contextLabel: "Collaborative Hackathon Project · Team ClassOfEquipments · MedhaDrishti 2K26 (JNNCE)",
+    tagline: "Sharper scans, clearer boundaries.",
     summary:
-      "A hackathon medical-imaging project focused on enhancing MRI scans and segmenting them — applying image processing and computer vision techniques to medical images.",
+      "A collaborative 24-hour hackathon medical-imaging project built with Team ClassOfEquipments during MedhaDrishti 2K26 (Yugma TechFest 2.0) at JNNCE, applying image enhancement and computer vision segmentation techniques to MRI scans.",
+    verifiedContribution:
+      "Participated as part of Team ClassOfEquipments to develop the MRI enhancement and segmentation workflow, applying image-processing and computer-vision techniques to improve scan clarity and isolate structures of interest.",
     tech: ["Python", "Computer Vision", "Image Processing"],
-    pipeline: ["Input MRI", "Enhancement", "Segmentation", "Output"],
+    pipeline: [
+      "Raw MRI Scan",
+      "Contrast & Clarity Enhancement",
+      "Structural Segmentation",
+      "Boundary Output",
+    ],
     caseStudy: [
       {
-        heading: "Context",
+        number: "01",
+        heading: "Problem",
         body: [
-          "A hackathon computer-vision project applying image enhancement and segmentation techniques to MRI scans.",
+          "Raw medical scans can suffer from low local contrast or noise that obscures fine tissue boundaries needed during visual inspection.",
         ],
       },
       {
-        heading: "Approach",
+        number: "02",
+        heading: "Team Approach",
         body: [
-          "The workflow takes a raw MRI scan, enhances it to improve clarity, and segments the enhanced image to isolate structures of interest — a standard medical-imaging pipeline applied hands-on.",
+          "Built a two-stage medical-imaging workflow that first enhances scan clarity and contrast, then applies segmentation techniques to isolate target structures cleanly.",
         ],
       },
       {
-        heading: "Focus areas",
+        number: "03",
+        heading: "Technologies & Implementation",
         body: [
-          "Medical image processing, MRI enhancement techniques, and image segmentation using computer vision.",
+          "Applied Python image preprocessing, contrast enhancement filtering, and segmentation steps within the 24-hour hackathon sprint.",
+        ],
+      },
+      {
+        number: "04",
+        heading: "My Contribution & Learning",
+        body: [
+          "Collaborated with Team ClassOfEquipments on the scan enhancement and segmentation workflow, learning firsthand how preprocessing quality governs downstream segmentation boundaries.",
         ],
       },
     ],
@@ -178,11 +304,3 @@ export const projects: Project[] = [
     ],
   },
 ];
-
-export const flagshipProject = projects.find(
-  (p) => p.kind === "flagship"
-)!;
-
-export const otherProjects = projects.filter(
-  (p) => p.kind !== "flagship"
-);

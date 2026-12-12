@@ -1,27 +1,33 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0b0b0c" />
-    <title>Spoorthi K P — AI & Software Developer</title>
+    <meta name="theme-color" content="#080A12" />
+    <title>Spoorthi K P — Software Developer, AI/ML &amp; Full Stack</title>
     <meta
       name="description"
-      content="Portfolio of Spoorthi K P — AI, computer vision and full-stack software, featuring MediMind AI and other real, shipped projects."
+      content="Portfolio of Spoorthi K P — Information Science &amp; Engineering student at JNNCE building full-stack software and applied AI/ML projects, featuring MediMind AI alongside collaborative hackathon work."
     />
     <link rel="canonical" href="https://spoorthikp.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Spoorthi K P — Software Developer, AI/ML &amp; Full Stack" />
+    <meta
+      property="og:description"
+      content="Portfolio of Spoorthi K P — Information Science &amp; Engineering student at JNNCE building full-stack software and applied AI/ML projects, featuring MediMind AI alongside collaborative hackathon work."
+    />
+    <meta property="og:url" content="https://spoorthikp.vercel.app/" />
+    <meta property="og:image" content="https://spoorthikp.vercel.app/og_image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
   </head>
-  <body>
-    <script>
-      (function () {
-        try {
-          var stored = localStorage.getItem("spoorthi-portfolio-theme");
-          var dark = stored ? stored === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-          document.documentElement.classList.toggle("dark", dark);
-        } catch (e) {}
-      })();
-    </script>
+  <body class="bg-[#080A12] text-[#F2F4FA] antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

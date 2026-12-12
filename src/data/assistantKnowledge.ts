@@ -1,11 +1,12 @@
 import { site } from "./site";
-import { projects } from "./projects";
+import { featuredProject, hackathonProjects } from "./projects";
 import {
   education,
   experience,
-  toolGroups,
-  currentlyLearning,
-  interests,
+  skillCategories,
+  currentLearningTopics,
+  openSourceContributions,
+  hackathonParticipations,
 } from "./profile";
 
 export interface AssistantTopic {
@@ -14,16 +15,9 @@ export interface AssistantTopic {
   answer: string;
 }
 
-const medimind = projects.find(
-  (project) => project.slug === "medimind-ai"
-);
-
-const safetynet = projects.find(
-  (project) => project.slug === "safetynet-ai"
-);
-
-const mri = projects.find(
-  (project) => project.slug === "mri-enhancement-segmentation"
+const safetynet = hackathonProjects.find((p) => p.slug === "safetynet-ai");
+const mri = hackathonProjects.find(
+  (p) => p.slug === "mri-enhancement-segmentation"
 );
 
 export const assistantTopics: AssistantTopic[] = [
@@ -36,25 +30,8 @@ export const assistantTopics: AssistantTopic[] = [
       "about spoorthi",
       "tell me about spoorthi",
     ],
-    answer: `${site.name} is ${site.role}. ${site.tagline}`,
+    answer: `${site.name} is an ${education.program} student at ${education.institution}. ${site.positioning}. Her main project is ${featuredProject.name}, alongside collaborative hackathon builds, an internship at Future Interns, and an open-source contribution to Engineering in Kannada.`,
   },
-
-  {
-    id: "developer-type",
-    keywords: [
-      "what kind of developer is spoorthi",
-      "what type of developer is spoorthi",
-      "what kind of developer",
-      "what type of developer",
-      "what does spoorthi specialize in",
-      "what does spoorthi focus on",
-      "what is spoorthi focused on",
-    ],
-    answer:
-      `${site.name} is a builder focused on AI, software, full-stack systems, ` +
-      `computer vision and building products for real-world problems.`,
-  },
-
   {
     id: "education",
     keywords: [
@@ -64,86 +41,29 @@ export const assistantTopics: AssistantTopic[] = [
       "study",
       "studies",
       "jnnce",
-      "jnn college",
+      "ise",
+      "information science",
       "where does spoorthi study",
-      "where is spoorthi studying",
-      "which college does spoorthi study at",
-      "which college does spoorthi attend",
     ],
-    answer: `Spoorthi is a ${education.status.toLowerCase()} at ${education.institution}.`,
+    answer: `Spoorthi is an ${education.status.toLowerCase()} in ${education.program} at ${education.institution}.`,
   },
-
   {
-    id: "projects",
+    id: "main-project",
     keywords: [
+      "main project",
+      "featured project",
+      "flagship project",
+      "primary project",
+      "what is spoorthi's main project",
+      "what is her main project",
       "projects",
       "project",
       "portfolio projects",
       "what has spoorthi built",
       "what has she built",
-      "what does she build",
-      "show me her work",
-      "what projects does spoorthi have",
-      "tell me about her projects",
     ],
-    answer:
-      projects.length > 0
-        ? `Spoorthi has built ${projects.length} main projects: ${projects
-            .map((project) => project.name)
-            .join(", ")}.`
-        : "Spoorthi's projects are listed in this portfolio.",
+    answer: `Spoorthi's only main / featured project is ${featuredProject.name} (${featuredProject.category}) — "${featuredProject.tagline}" In addition to ${featuredProject.name}, she has collaborated on two team hackathon projects: SafetyNet AI and MRI Enhancement & Segmentation.`,
   },
-
-  {
-    id: "hackathon-projects",
-    keywords: [
-      "hackathon projects",
-      "hackathon project",
-      "what hackathon projects has spoorthi worked on",
-      "what hackathons has spoorthi worked on",
-      "spoorthi hackathon",
-      "hackathon work",
-      "which hackathons did she participate in",
-      "which hackathons did spoorthi participate in",
-      "tell me about her hackathon work",
-      "what did spoorthi build during hackathons",
-      "which projects were built for hackathons",
-      "did spoorthi work on any hackathons",
-      "hackathon experience",
-    ],
-    answer:
-      `Spoorthi has worked on two hackathon projects: ${
-        safetynet?.name ?? "SafetyNet AI"
-      } and ${
-        mri?.name ?? "MRI Enhancement & Segmentation"
-      }. ${
-        safetynet?.summary ?? ""
-      } ${
-        mri?.summary ?? ""
-      }`,
-  },
-
-  {
-    id: "ai-projects",
-    keywords: [
-      "ai projects",
-      "artificial intelligence projects",
-      "machine learning projects",
-      "ml projects",
-      "computer vision projects",
-      "ai work",
-      "machine learning work",
-    ],
-    answer: `Spoorthi's AI and computer-vision projects include ${projects
-      .filter(
-        (project) =>
-          project.category.toLowerCase().includes("ai") ||
-          project.category.toLowerCase().includes("computer vision")
-      )
-      .map((project) => project.name)
-      .join(", ")}.`,
-  },
-
   {
     id: "medimind",
     keywords: [
@@ -151,56 +71,62 @@ export const assistantTopics: AssistantTopic[] = [
       "medimind ai",
       "medical ai",
       "healthcare project",
-      "health app",
       "medical report",
       "what is medimind",
-      "what is medimind ai",
       "tell me about medimind",
     ],
-    answer: medimind
-      ? `${medimind.name} — ${medimind.category}. ${medimind.summary}`
-      : "MediMind AI is a healthcare-focused AI project featured in Spoorthi's portfolio.",
+    answer: `${featuredProject.name} is Spoorthi's main full-stack AI/ML project (${featuredProject.tech.join(", ")}). It helps users understand medical reports through PDF report analysis, terminology simplification, health scoring, disease-risk prediction, report history, personalized insights, and an AI health assistant. It is an informational tool and does not diagnose disease or replace a medical professional.`,
   },
-
   {
-    id: "safetynet",
+    id: "hackathons",
     keywords: [
+      "hackathon",
+      "hackathons",
+      "hackathon projects",
+      "hackathon work",
+      "which projects are hackathon",
       "safetynet",
       "safety net",
-      "anomaly detection",
-      "security project",
-      "physical security",
-      "edge ai",
-      "what is safetynet",
-      "tell me about safetynet",
-    ],
-    answer: safetynet
-      ? `${safetynet.name} — ${safetynet.category}. ${
-          safetynet.contextLabel ?? ""
-        } ${safetynet.summary}`
-      : "SafetyNet AI is a computer-vision and edge-AI project featured in Spoorthi's portfolio.",
-  },
-
-  {
-    id: "mri",
-    keywords: [
+      "neural experts",
+      "techfusion",
       "mri",
       "mri project",
       "medical imaging",
       "image segmentation",
-      "segmentation",
-      "image enhancement",
-      "mri enhancement",
-      "what is mri project",
-      "tell me about mri",
+      "classofequipments",
+      "medhadrishti",
+      "yugma",
+      "smart india hackathon",
+      "sih",
+      "role in the hackathon",
+      "role in hackathon",
     ],
-    answer: mri
-      ? `${mri.name} — ${mri.category}. ${
-          mri.contextLabel ?? ""
-        } ${mri.summary}`
-      : "MRI Enhancement & Segmentation is a medical-imaging project featured in Spoorthi's portfolio.",
+    answer:
+      `Spoorthi collaborated on two team hackathon projects (not solo main projects): ` +
+      `(1) ${safetynet?.name} with ${safetynet?.team} at ${safetynet?.event} (${safetynet?.institution}) — where she contributed to human-pose-based activity analysis, anomaly-risk scoring (Normal, Suspicious, Critical), and the privacy-conscious skeletal approach; ` +
+      `(2) ${mri?.name} with ${mri?.team} at ${mri?.event} (${mri?.institution}) — where she participated in building the MRI enhancement and segmentation workflow. ` +
+      `She also participated in ${hackathonParticipations[0]?.title} at ${hackathonParticipations[0]?.venue}.`,
   },
-
+  {
+    id: "open-source",
+    keywords: [
+      "open source",
+      "engineering in kannada",
+      "kannada",
+      "streak",
+      "zustand",
+      "heatmap",
+      "pull request",
+      "contribution",
+      "open-source",
+    ],
+    answer: openSourceContributions
+      .map(
+        (item) =>
+          `For ${item.project}, Spoorthi contributed ${item.contribution}: ${item.features.join(", ")}.`
+      )
+      .join(" "),
+  },
   {
     id: "tech-stack",
     keywords: [
@@ -210,85 +136,31 @@ export const assistantTopics: AssistantTopic[] = [
       "skills",
       "programming languages",
       "languages",
+      "databases",
       "tools",
+      "what technologies does she work with",
       "what technologies does she use",
-      "what does she use",
-      "what technologies does spoorthi use",
-      "what is her tech stack",
     ],
-    answer: `${toolGroups
-      .map(
-        (group) => `${group.label}: ${group.items.join(", ")}`
-      )
-      .join(". ")}.`,
+    answer: `${skillCategories
+      .map((group) => `${group.label}: ${group.items.join(", ")}`)
+      .join(" | ")}.`,
   },
-
   {
     id: "learning",
     keywords: [
       "currently learning",
       "learning",
-      "learning now",
       "studying now",
       "what is she learning",
       "what is spoorthi learning",
-      "what is spoorthi currently learning",
       "what is she currently learning",
+      "dsa",
+      "machine learning",
     ],
-    answer: `Right now Spoorthi is learning ${currentlyLearning.join(", ")}.`,
+    answer: `Spoorthi is currently learning ${currentLearningTopics
+      .map((t) => t.title)
+      .join(" and ")}.`,
   },
-
-  {
-    id: "interests",
-    keywords: [
-      "interests",
-      "interest",
-      "interested in",
-      "passionate about",
-      "what does she like",
-      "what are spoorthi interests",
-      "what is spoorthi interested in",
-    ],
-    answer: `Spoorthi's interests include ${interests.join(", ")}.`,
-  },
-
-  {
-    id: "current-focus",
-    keywords: [
-      "current focus",
-      "what is the current focus",
-      "what is spoorthi current focus",
-      "what is spoorthi's current focus",
-      "what is her current focus",
-      "what is spoorthi focused on",
-      "what is spoorthi focusing on",
-      "what is she focused on",
-      "what is spoorthi currently focused on",
-      "what is spoorthi focusing on right now",
-      "what is her focus right now",
-      "what is spoorthi doing right now",
-    ],
-    answer:
-      "Spoorthi's current focus is strengthening her C++ and Data Structures & Algorithms foundations while building practical AI, computer vision and full-stack systems.",
-  },
-
-  {
-    id: "current-work",
-    keywords: [
-      "currently working",
-      "currently working on",
-      "currently work",
-      "current work",
-      "current role",
-      "what is spoorthi currently working on",
-      "what is spoorthi's current work",
-      "what is spoorthi working on",
-      "what is spoorthi working on now",
-    ],
-    answer:
-      "Spoorthi is currently focused on strengthening her C++ and DSA foundations while continuing to build practical AI, computer vision and full-stack systems.",
-  },
-
   {
     id: "experience",
     keywords: [
@@ -297,86 +169,42 @@ export const assistantTopics: AssistantTopic[] = [
       "internship",
       "internships",
       "future interns",
-      "job",
-      "work",
-      "internship experience",
-      "what is spoorthi's internship",
-      "what is her internship",
-      "tell me about her internship",
-      "where is spoorthi interning",
-      "where does spoorthi work",
-      "where is spoorthi working",
-      "which company is spoorthi interning at",
-      "which company is spoorthi working at",
-      "what company is spoorthi interning with",
-      "who is spoorthi interning with",
-      "where is her internship",
-      "internship company",
-      "where does she work",
-      "where is she interning",
+      "veloracrm",
+      "salora",
     ],
-    answer:
-      experience.length > 0
-        ? experience
-            .map(
-              (entry) =>
-                `${entry.role} at ${entry.org} (${entry.period}). ${entry.description}`
-            )
-            .join(" ")
-        : "Spoorthi's experience is listed in the Experience section of this portfolio.",
+    answer: experience
+      .map(
+        (entry) =>
+          `${entry.role} at ${entry.org} (${entry.period}). Completed tasks: ${entry.tasks.join(", ")}.`
+      )
+      .join(" "),
   },
-
   {
     id: "contact",
     keywords: [
       "contact",
       "email",
-      "contact her",
       "reach her",
       "get in touch",
       "hire her",
-      "how can i contact spoorthi",
-      "how do i contact spoorthi",
-      "how can i reach spoorthi",
-    ],
-    answer: `You can reach Spoorthi at ${site.email}, or through the contact form on this portfolio.`,
-  },
-
-  {
-    id: "linkedin",
-    keywords: [
       "linkedin",
-      "linkedin profile",
-      "professional profile",
-      "spoorthi linkedin",
-    ],
-    answer: `Spoorthi's LinkedIn: ${site.linkedin}`,
-  },
-
-  {
-    id: "github",
-    keywords: [
       "github",
-      "github profile",
-      "source code",
-      "repository",
-      "repo",
-      "spoorthi github",
+      "resume",
     ],
-    answer: `Spoorthi's GitHub profile: ${site.github}`,
+    answer: `You can reach Spoorthi at ${site.email}, explore her GitHub (${site.github}), connect on LinkedIn (${site.linkedin}), or view her resume directly from the portfolio.`,
   },
 ];
 
 export const fallbackAnswer =
-  "I don't have that information in Spoorthi's portfolio.";
+  "I don't have verified information about that in Spoorthi's portfolio. You can ask about MediMind AI (her main project), her hackathon projects (SafetyNet AI and MRI Enhancement & Segmentation), her Future Interns internship, her Engineering in Kannada open-source contribution, her tech stack, or her current learning (DSA and ML).";
 
 export const suggestedQuestions = [
+  "What is Spoorthi's main project?",
   "What is MediMind AI?",
-  "What projects has Spoorthi built?",
-  "What hackathon projects has Spoorthi worked on?",
-  "What kind of developer is Spoorthi?",
-  "What is Spoorthi currently focused on?",
-  "What did Spoorthi do at Future Interns?",
-  "What technologies does she use?",
-  "How can I contact her?",
+  "Which projects are hackathon works?",
+  "What was her role in the hackathon projects?",
+  "What technologies does she work with?",
+  "What is she currently learning?",
+  "What internship experience does she have?",
+  "What open-source contribution has she made?",
 ];

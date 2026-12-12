@@ -1,378 +1,313 @@
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { useRef, type MouseEvent as ReactMouseEvent } from "react";
+import {
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+} from "framer-motion";
+import { ArrowDownRight, ArrowUpRight, Download } from "lucide-react";
 import { site } from "@/data/site";
+import { education, currentLearningTopics } from "@/data/profile";
 import { GithubIcon, LinkedinIcon } from "./BrandIcons";
+import { EDITORIAL_EASE, BUTTON_HOVER, BUTTON_TAP } from "@/lib/motion";
+import { AmbientBackdrop, Magnetic, WordReveal } from "./motion/MotionPrimitives";
 
 export function Hero() {
   const shouldReduceMotion = useReducedMotion();
+  const containerRef = useRef<HTMLElement>(null);
 
-  const initial = shouldReduceMotion
-    ? {}
-    : {
-        opacity: 0,
-        y: 16,
-      };
+  const mouseX = useMotionValue(50);
+  const mouseY = useMotionValue(35);
+  const smoothX = useSpring(mouseX, { stiffness: 120, damping: 24 });
+  const smoothY = useSpring(mouseY, { stiffness: 120, damping: 24 });
 
-  const animate = shouldReduceMotion
-    ? {}
-    : {
-        opacity: 1,
-        y: 0,
-      };
+  const spotlight = useMotionTemplate`radial-gradient(620px circle at ${smoothX}% ${smoothY}%, rgba(157, 134, 247, 0.11), transparent 68%)`;
+
+  const handleMouseMove = (e: ReactMouseEvent<HTMLElement>) => {
+    if (shouldReduceMotion || !containerRef.current) return;
+    const rect = containerRef.current.getBoundingClientRect();
+    mouseX.set(((e.clientX - rect.left) / rect.width) * 100);
+    mouseY.set(((e.clientY - rect.top) / rect.height) * 100);
+  };
 
   return (
     <section
       id="top"
-      className="relative overflow-hidden pb-16 pt-28 sm:pb-32 sm:pt-44"
+      ref={containerRef}
+      onMouseMove={handleMouseMove}
+      className="relative overflow-hidden border-b border-border bg-tech-grid pb-20 pt-24 sm:pb-24 sm:pt-28 lg:pt-28"
     >
-      {/* =========================
-          BACKGROUND ATMOSPHERE
-      ========================== */}
-      {!shouldReduceMotion && (
-        <>
-          <motion.div
-            animate={{
-              opacity: [0.12, 0.28, 0.12],
-              scale: [1, 1.08, 1],
-            }}
-            transition={{
-              duration: 6,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-            className="pointer-events-none absolute right-[8%] top-[18%] h-72 w-72 rounded-full bg-accent/10 blur-3xl"
-          />
+      {/* Subtle ambient Midnight Luxury gradient drift */}
+      <AmbientBackdrop />
 
-          <motion.div
-            animate={{
-              opacity: [0.06, 0.14, 0.06],
-              scale: [1, 1.12, 1],
-            }}
-            transition={{
-              duration: 8,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-            className="pointer-events-none absolute left-[4%] top-[40%] h-64 w-64 rounded-full bg-accent/5 blur-3xl"
-          />
-        </>
+      {/* Interactive lavender spotlight */}
+      {!shouldReduceMotion && (
+        <motion.div
+          aria-hidden="true"
+          style={{ background: spotlight }}
+          className="pointer-events-none absolute inset-0"
+        />
       )}
 
-      <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-5 sm:gap-14 sm:px-8 md:grid-cols-[1.05fr_0.95fr] md:gap-10 lg:gap-16">
-        {/* =========================
-            LEFT — HERO CONTENT
-        ========================== */}
-        <div>
-          {/* Availability */}
-          <motion.div
-            initial={initial}
-            animate={animate}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-1.5 font-tag text-[10px] text-muted dark:border-border-dark dark:text-muted-dark sm:text-[11px]"
-          >
-            <span className="relative flex h-1.5 w-1.5">
-              {!shouldReduceMotion && (
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
-              )}
+      {/* Subtle architectural diagonal hairline */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-24 h-px bg-gradient-to-r from-transparent via-border-strong to-transparent opacity-50"
+      />
 
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
-            </span>
-
-            {site.status}
-          </motion.div>
-
-          {/* Identity */}
-          <motion.p
-            initial={initial}
-            animate={animate}
-            transition={{
-              duration: 0.5,
-              delay: 0.05,
-            }}
-            className="mt-6 font-tag text-[10px] uppercase tracking-[0.16em] text-muted dark:text-muted-dark sm:mt-8 sm:text-xs sm:tracking-[0.22em]"
-          >
-            AI × Intelligent Systems × Full-Stack
-          </motion.p>
-
-          {/* Name */}
-          <motion.h1
-            initial={initial}
-            animate={animate}
-            transition={{
-              duration: 0.6,
-              delay: 0.1,
-            }}
-            className="mt-3 font-display text-[2.7rem] font-semibold leading-[0.98] tracking-tight text-ink dark:text-ink-dark sm:text-6xl lg:text-7xl"
-          >
-            {site.name}
-          </motion.h1>
-
-          {/* Main positioning */}
-          <motion.h2
-            initial={initial}
-            animate={animate}
-            transition={{
-              duration: 0.6,
-              delay: 0.16,
-            }}
-            className="mt-5 max-w-2xl font-display text-[1.9rem] font-medium leading-[1.08] tracking-tight text-ink dark:text-ink-dark sm:mt-6 sm:text-4xl"
-          >
-            Building Intelligence
-            <br />
-            <span className="text-accent-ink">
-              for the Real World.
-            </span>
-          </motion.h2>
-
-          {/* Tagline */}
-          <motion.p
-            initial={initial}
-            animate={animate}
-            transition={{
-              duration: 0.6,
-              delay: 0.22,
-            }}
-            className="mt-5 max-w-xl font-display text-base leading-relaxed text-muted dark:text-muted-dark sm:mt-7 sm:text-xl"
-          >
-            {site.tagline}
-          </motion.p>
-
-          {/* Description */}
-          <motion.p
-            initial={initial}
-            animate={animate}
-            transition={{
-              duration: 0.6,
-              delay: 0.28,
-            }}
-            className="mt-3 max-w-lg text-[13px] leading-6 text-muted dark:text-muted-dark sm:mt-4 sm:text-sm sm:leading-7"
-          >
-            {site.subtagline}
-          </motion.p>
-
-          {/* CTA */}
-          <motion.div
-            initial={initial}
-            animate={animate}
-            transition={{
-              duration: 0.6,
-              delay: 0.35,
-            }}
-            className="mt-7 flex flex-wrap items-center gap-3 sm:mt-9 sm:gap-4"
-          >
-            {/* Work */}
-            <a
-              href="#work"
-              className="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-bg shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg dark:bg-ink-dark dark:text-bg-dark sm:px-6"
-            >
-              Explore My Work
-
-              <ArrowRight
-                size={15}
-                className="transition-transform duration-200 group-hover:translate-x-1"
-              />
-            </a>
-
-            {/* Resume */}
-            <a
-              href="/resume/Spoorthi_K_P_Resume.pdf"
-              target="_blank"
-              rel="noreferrer"
-              className="group inline-flex items-center gap-2 rounded-full border border-border px-5 py-3 text-sm font-medium text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-ink hover:shadow-sm dark:border-border-dark dark:text-ink-dark dark:hover:border-ink-dark sm:px-6"
-            >
-              View Resume
-
-              <ArrowUpRight
-                size={15}
-                className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              />
-            </a>
-          </motion.div>
-
-          {/* Social links */}
-          <motion.div
-            initial={initial}
-            animate={animate}
-            transition={{
-              duration: 0.6,
-              delay: 0.42,
-            }}
-            className="mt-5 flex items-center gap-3 sm:mt-7"
-          >
-            {/* GitHub */}
-            <a
-              href={site.github}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Open GitHub profile"
-              title="GitHub"
-              className="group flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted transition-all duration-200 hover:-translate-y-1 hover:border-accent hover:text-accent-ink hover:shadow-sm dark:border-border-dark dark:text-muted-dark sm:h-10 sm:w-10"
-            >
-              <GithubIcon className="h-[17px] w-[17px] transition-transform duration-200 group-hover:scale-110 sm:h-[18px] sm:w-[18px]" />
-            </a>
-
-            {/* LinkedIn */}
-            <a
-              href={site.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Open LinkedIn profile"
-              title="LinkedIn"
-              className="group flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted transition-all duration-200 hover:-translate-y-1 hover:border-accent hover:text-accent-ink hover:shadow-sm dark:border-border-dark dark:text-muted-dark sm:h-10 sm:w-10"
-            >
-              <LinkedinIcon className="h-[17px] w-[17px] transition-transform duration-200 group-hover:scale-110 sm:h-[18px] sm:w-[18px]" />
-            </a>
-
-            <span className="ml-1 h-px w-6 bg-border dark:bg-border-dark sm:w-8" />
-
-            <span className="font-tag text-[9px] uppercase tracking-[0.12em] text-muted dark:text-muted-dark sm:text-[10px] sm:tracking-[0.14em]">
-              Connect
-            </span>
-          </motion.div>
-        </div>
-
-        {/* =========================
-            RIGHT — PROFILE
-        ========================== */}
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
+        {/* Top editorial telemetry bar */}
         <motion.div
-          initial={
-            shouldReduceMotion
-              ? {}
-              : {
-                  opacity: 0,
-                  x: 60,
-                  scale: 0.85,
-                }
-          }
-          animate={
-            shouldReduceMotion
-              ? {}
-              : {
-                  opacity: 1,
-                  x: 0,
-                  scale: 1,
-                }
-          }
-          transition={{
-            duration: 1,
-            delay: 0.25,
-            ease: [0.16, 1, 0.3, 1],
-          }}
-          className="relative mx-auto flex w-full max-w-md flex-col items-center justify-center"
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: EDITORIAL_EASE }}
+          className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-5"
         >
-          {/* =========================
-              PROFILE IMAGE STAGE
-          ========================== */}
-          <div className="relative flex h-[22rem] w-[22rem] items-center justify-center sm:h-[25rem] sm:w-[25rem]">
-            {/* Ambient glow */}
-            {!shouldReduceMotion && (
-              <motion.div
-                animate={{
-                  scale: [1, 1.12, 1],
-                  opacity: [0.18, 0.38, 0.18],
-                }}
-                transition={{
-                  duration: 4,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-                className="pointer-events-none absolute h-64 w-64 rounded-full bg-accent/20 blur-3xl sm:h-96 sm:w-96"
-              />
-            )}
-              {/* Single premium outer ring */}
-<motion.div
-  animate={
-    shouldReduceMotion
-      ? undefined
-      : {
-          rotate: 360,
-        }
-  }
-  transition={
-    shouldReduceMotion
-      ? undefined
-      : {
-          duration: 18,
-          repeat: Infinity,
-          ease: "linear",
-        }
-  }
-  className="absolute h-[20.5rem] w-[20.5rem] rounded-full border-2 border-accent/60 sm:h-[22rem] sm:w-[22rem]"
-/>       
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#E6C68E]/35 bg-[#E6C68E]/10 px-3.5 py-1 font-tag text-xs font-medium uppercase tracking-[0.1em] text-[#E6C68E]">
+              <span className="relative flex h-1.5 w-1.5">
+                {!shouldReduceMotion && (
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#E6C68E] opacity-75" />
+                )}
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#E6C68E]" />
+              </span>
+              {site.status}
+            </span>
 
-            {/* Profile image */}
-            <motion.div
-              animate={
-                shouldReduceMotion
-                  ? undefined
-                  : {
-                      y: [0, -6, 0],
-                    }
-              }
-              transition={
-                shouldReduceMotion
-                  ? undefined
-                  : {
-                      duration: 5,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    }
-              }
-              whileHover={
-                shouldReduceMotion
-                  ? undefined
-                  : {
-                      scale: 1.025,
-                    }
-              }
-              className="relative z-10 h-64 w-64 overflow-hidden rounded-full border-4 border-bg shadow-2xl dark:border-bg-dark sm:h-80 sm:w-80"
+            <span className="font-tag text-xs font-normal uppercase tracking-[0.1em] text-muted">
+              {education.shortInstitution} · {education.program}
+            </span>
+          </div>
+
+          <span className="hidden items-center gap-2 font-tag text-xs font-normal uppercase tracking-[0.12em] text-muted md:inline-flex">
+            <span>PORTFOLIO</span>
+            <span aria-hidden="true" className="text-[#9D86F7]">·</span>
+            <span>EDITION 2026</span>
+          </span>
+        </motion.div>
+
+        {/* Split-screen Asymmetric Hero */}
+        <div className="mt-10 grid grid-cols-1 items-start gap-12 lg:mt-8 lg:grid-cols-[1.25fr_0.75fr] lg:gap-14">
+          {/* LEFT: Editorial Typography & CTAs */}
+          <div>
+            <motion.p
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.06, ease: EDITORIAL_EASE }}
+              className="font-tag text-xs font-medium uppercase tracking-[0.14em] text-[#B6A4FF] sm:text-[13px]"
             >
-              <img
-                src="/spoorthi.jpg"
-                alt="Spoorthi K P — AI and Software Developer"
-                loading="eager"
-                className="h-full w-full object-cover object-center"
-              />
+              {site.name} — {site.positioning}
+            </motion.p>
 
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
+            {/* Primary Display Headline */}
+            <h1 className="editorial-heading mt-5 font-display text-[clamp(1.85rem,5vw,4.35rem)] font-bold leading-[1.06] tracking-[-0.03em] text-ink">
+              <WordReveal
+                text="Software engineered for clarity, intelligence & real-world utility."
+                highlightWords={["clarity", "intelligence"]}
+                delay={0.12}
+                stagger={0.04}
+                immediate
+              />
+            </h1>
+
+            {/* Introduction */}
+            <motion.p
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.32, ease: EDITORIAL_EASE }}
+              className="mt-7 max-w-2xl text-base font-normal leading-relaxed text-secondary sm:text-[1.125rem]"
+            >
+              I'm <span className="font-medium text-soft">{site.name}</span>, an{" "}
+              <span className="font-medium text-soft">Information Science and Engineering</span>{" "}
+              student at <span className="font-medium text-soft">JNN College of Engineering (JNNCE)</span>.
+              I build practical full-stack web products and applied AI/ML
+              applications — led by <span className="font-medium text-soft">MediMind AI</span>,
+              alongside collaborative hackathon work and open-source contributions.
+            </motion.p>
+
+            {/* CTA Cluster */}
+            <motion.div
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.42, ease: EDITORIAL_EASE }}
+              className="mt-9 flex flex-wrap items-center gap-3.5"
+            >
+              <Magnetic>
+                <motion.a
+                  href="#projects"
+                  data-cursor="project"
+                  data-cursor-label="WORK"
+                  whileHover={shouldReduceMotion ? undefined : BUTTON_HOVER}
+                  whileTap={shouldReduceMotion ? undefined : BUTTON_TAP}
+                  className="group inline-flex items-center gap-2.5 rounded-full bg-[#9D86F7] px-6 py-3.5 text-sm font-semibold text-[#080A12] shadow-[0_8px_28px_rgba(157,134,247,0.28)] transition-[background-color,box-shadow] duration-200 hover:bg-[#B5A3FA] hover:shadow-[0_12px_36px_rgba(157,134,247,0.42)]"
+                >
+                  Explore Projects
+                  <ArrowDownRight
+                    size={16}
+                    className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                  />
+                </motion.a>
+              </Magnetic>
+
+              <Magnetic>
+                <motion.a
+                  href={site.resumePath}
+                  target="_blank"
+                  rel="noreferrer"
+                  data-cursor="view"
+                  data-cursor-label="RESUME"
+                  whileHover={shouldReduceMotion ? undefined : BUTTON_HOVER}
+                  whileTap={shouldReduceMotion ? undefined : BUTTON_TAP}
+                  className="group inline-flex items-center gap-2 rounded-full border border-border-strong bg-surface px-6 py-3.5 text-sm font-semibold text-ink transition-[border-color,color,box-shadow] duration-200 hover:border-[#E6C68E] hover:text-[#E6C68E] hover:shadow-[0_8px_24px_rgba(230,198,142,0.12)]"
+                >
+                  <Download size={15} />
+                  Resume
+                  <ArrowUpRight
+                    size={14}
+                    className="opacity-70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                </motion.a>
+              </Magnetic>
+
+              <div className="flex items-center gap-2.5 sm:ml-2">
+                <motion.a
+                  href={site.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Spoorthi K P on GitHub"
+                  title="GitHub"
+                  whileHover={shouldReduceMotion ? undefined : { y: -2, scale: 1.05 }}
+                  whileTap={shouldReduceMotion ? undefined : BUTTON_TAP}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface text-muted transition-[border-color,color,box-shadow] duration-200 hover:border-[#9D86F7] hover:text-ink hover:shadow-[0_6px_18px_rgba(157,134,247,0.2)]"
+                >
+                  <GithubIcon className="h-[18px] w-[18px]" />
+                </motion.a>
+
+                <motion.a
+                  href={site.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Spoorthi K P on LinkedIn"
+                  title="LinkedIn"
+                  whileHover={shouldReduceMotion ? undefined : { y: -2, scale: 1.05 }}
+                  whileTap={shouldReduceMotion ? undefined : BUTTON_TAP}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface text-muted transition-[border-color,color,box-shadow] duration-200 hover:border-[#9D86F7] hover:text-ink hover:shadow-[0_6px_18px_rgba(157,134,247,0.2)]"
+                >
+                  <LinkedinIcon className="h-[18px] w-[18px]" />
+                </motion.a>
+              </div>
+            </motion.div>
+
+            {/* Current Learning Focus Strip */}
+            <motion.div
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.52, ease: EDITORIAL_EASE }}
+              className="mt-11 border-t border-border pt-6"
+            >
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+                <span className="font-tag text-xs font-medium uppercase tracking-[0.12em] text-[#B6A4FF]">
+                  Currently Learning
+                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  {currentLearningTopics.map((topic) => (
+                    <a
+                      key={topic.index}
+                      href="#learning"
+                      className="rounded-md border border-border bg-surface/80 px-3 py-1 font-tag text-xs font-normal text-secondary transition-colors hover:border-[#9D86F7]/50 hover:text-ink"
+                    >
+                      {topic.title}
+                    </a>
+                  ))}
+                </div>
+              </div>
             </motion.div>
           </div>
 
-          {/* =========================
-              TEXT BELOW PHOTO
-          ========================== */}
+          {/* RIGHT: Concept 03 — Geometric Arch Portrait with Offset Lavender Frame */}
           <motion.div
-            initial={
-              shouldReduceMotion
-                ? {}
-                : {
-                    opacity: 0,
-                    y: 12,
-                  }
-            }
-            animate={
-              shouldReduceMotion
-                ? {}
-                : {
-                    opacity: 1,
-                    y: 0,
-                  }
-            }
-            transition={{
-              duration: 0.6,
-              delay: 1.1,
-            }}
-            className="relative z-20 -mt-1 rounded-full border border-border bg-bg/90 px-4 py-2 shadow-lg backdrop-blur-md dark:border-border-dark dark:bg-bg-dark/90 sm:-mt-2 sm:px-5"
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 24, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.85, delay: 0.2, ease: EDITORIAL_EASE }}
+            className="relative mx-auto w-full max-w-[288px] pt-6 sm:max-w-[312px] lg:mx-0 lg:ml-auto xl:max-w-[348px]"
           >
-            <div className="flex items-center gap-2 whitespace-nowrap">
-              <span className="h-2 w-2 rounded-full bg-accent shadow-[0_0_10px_currentColor]" />
+            {/* Subtle Champagne Telemetry Marker (Cleanly Above Portrait) */}
+            <div className="mb-2.5 flex items-center justify-end pr-3">
+              <div className="inline-flex items-center gap-2 font-tag text-xs font-semibold uppercase tracking-[0.14em] text-[#E6C68E]">
+                <span className="relative flex h-1.5 w-1.5">
+                  {!shouldReduceMotion && (
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#E6C68E] opacity-75" />
+                  )}
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#E6C68E]" />
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span>SKP</span>
+                  <span aria-hidden="true" className="text-[#9D86F7]">·</span>
+                  <span>01</span>
+                </span>
+              </div>
+            </div>
 
-              <span className="font-tag text-[8px] uppercase tracking-[0.12em] text-muted dark:text-muted-dark sm:text-[10px] sm:tracking-[0.16em]">
-                AI • Intelligent Systems • Full-Stack
+            {/* Arch Frame Stage (No Overlaid Info Strip on Photo) */}
+            <div className="group/arch relative pr-3">
+              <div className="relative">
+                {/* Offset Lavender Architectural Arch Backplate with Subtle Motion */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 translate-x-3 -translate-y-3 transition-transform duration-500 ease-out group-hover/arch:translate-x-3.5 group-hover/arch:-translate-y-3.5"
+                >
+                  <motion.div
+                    animate={
+                      shouldReduceMotion
+                        ? undefined
+                        : { y: [0, 3, 0], x: [0, 2, 0] }
+                    }
+                    transition={
+                      shouldReduceMotion
+                        ? undefined
+                        : { duration: 7.5, repeat: Infinity, ease: "easeInOut" }
+                    }
+                    className="h-full w-full [border-radius:50%_50%_1.25rem_1.25rem/46%_46%_1.25rem_1.25rem] border border-[#9D86F7]/45 bg-[#101424]/55 will-change-transform"
+                  />
+                </div>
+
+                {/* Main Geometric Arch Portrait */}
+                <motion.div
+                  animate={shouldReduceMotion ? undefined : { y: [0, -5, 0] }}
+                  transition={
+                    shouldReduceMotion
+                      ? undefined
+                      : { duration: 6.5, repeat: Infinity, ease: "easeInOut" }
+                  }
+                  className="relative isolate aspect-[11/12] overflow-hidden [border-radius:50%_50%_1.25rem_1.25rem/46%_46%_1.25rem_1.25rem] border border-white/15 bg-surface shadow-[0_24px_75px_rgba(0,0,0,0.65)] will-change-transform"
+                >
+                  <img
+                    src="/spoorthi.jpg"
+                    alt="Spoorthi K P — Software Developer and AI/ML Enthusiast"
+                    loading="eager"
+                    className="block h-full w-full object-cover object-[80%_top] transition-transform duration-700 ease-out group-hover/arch:scale-[1.03]"
+                  />
+                </motion.div>
+              </div>
+            </div>
+
+            {/* Information Strip Placed Completely Below the Photograph */}
+            <div className="mt-4 mr-3 flex items-center justify-between gap-3 rounded-2xl border border-border-strong bg-surface/90 px-4 py-3 backdrop-blur-md">
+              <div className="min-w-0">
+                <p className="font-tag text-xs font-normal uppercase tracking-[0.1em] text-muted">
+                  JNNCE · B.E. ISE
+                </p>
+                <p className="mt-0.5 truncate font-display text-sm font-semibold text-soft">
+                  {site.name}
+                </p>
+              </div>
+              <span className="shrink-0 rounded-full border border-[#9D86F7]/40 bg-[#9D86F7]/15 px-3 py-1 font-tag text-xs font-medium text-[#B6A4FF]">
+                MediMind AI
               </span>
             </div>
           </motion.div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
